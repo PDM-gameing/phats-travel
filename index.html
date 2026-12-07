@@ -1,390 +1,337 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="vi" xml:lang="vi">
+<html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>PHATS TRAVEL</title>
-  <style>
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    svg {
-      height: auto;
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      background-color: #1a1a1a;
-      border: none;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="PHATS TRAVEL - Khám phá điểm đến, lên lịch trình và quản lý ngân sách chuyến đi.">
+<title>PHATS TRAVEL — Đi xa hơn, trải nghiệm sâu hơn</title>
+<style>
+:root{
+ --black:#101010;--ink:#171717;--white:#fff;--paper:#faf9f6;--muted:#77746f;
+ --line:#e8e6e1;--soft:#f1f0ec;--gold:#c9a96e;--radius:22px;
+ --shadow:0 18px 55px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+.container{width:min(1160px,calc(100% - 44px));margin-inline:auto}
+.topbar{height:76px;position:sticky;top:0;z-index:30;background:rgba(250,249,246,.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(20,20,20,.08)}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-size:20px;font-weight:900;letter-spacing:2.8px;white-space:nowrap}
+.brand span{font-weight:400;letter-spacing:1.5px}
+.nav-links{display:flex;gap:27px;align-items:center;font-size:13px;font-weight:650;color:#555}
+.nav-links a:hover{color:#000}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{border:1px solid var(--black);background:var(--black);color:white;border-radius:999px;padding:13px 20px;font-size:13px;font-weight:750;display:inline-flex;justify-content:center;align-items:center;gap:9px;transition:.2s;min-height:46px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0002}
+.btn-outline{background:transparent;color:var(--black)}
+.btn-white{background:#fff;color:#111;border-color:#fff}
+.btn-small{padding:10px 15px;min-height:40px;font-size:12px}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;font-size:20px}
+.hero{padding:38px 0 30px}
+.hero-panel{min-height:510px;border-radius:30px;overflow:hidden;position:relative;color:#fff;background:#171717;display:grid;grid-template-columns:1.05fr .95fr;isolation:isolate}
+.hero-panel:before{content:"";position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1800&q=88") center/cover}
+.hero-panel:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.68) 48%,rgba(0,0,0,.12) 100%)}
+.hero-copy{padding:70px 0 68px 64px;max-width:650px}
+.eyebrow{font-size:10px;letter-spacing:3.2px;font-weight:850;text-transform:uppercase;color:#aaa}
+.hero h1{font-size:clamp(48px,6.4vw,78px);line-height:.98;letter-spacing:-4px;margin:22px 0 20px}
+.hero p{font-size:16px;line-height:1.8;color:#e3e3e3;max-width:470px;margin:0 0 28px}
+.hero-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:34px;color:#ddd;font-size:12px}
+.hero-meta span{display:flex;gap:7px;align-items:center}
+.hero-side{display:flex;align-items:end;justify-content:end;padding:28px}
+.hero-note{width:min(255px,100%);border:1px solid #ffffff55;background:#1119;backdrop-filter:blur(12px);border-radius:18px;padding:18px}
+.hero-note strong{display:block;font-size:28px;margin:7px 0}
+.hero-note small{color:#ddd;line-height:1.5}
+.search-wrap{position:relative;margin-top:-3px;z-index:2}
+.searchbar{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.input-wrap{display:flex;align-items:center;gap:10px;padding:0 8px}
+.input-wrap .symbol{font-size:18px;color:#777}
+.input-wrap input,.input-wrap select{border:0;padding:12px 4px;background:transparent;outline:none;width:100%;min-width:0}
+.section{padding:78px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.section-kicker{color:#8d8982;font-size:10px;letter-spacing:3px;font-weight:850;text-transform:uppercase}
+.section h2{font-size:clamp(29px,4vw,42px);letter-spacing:-1.8px;margin:9px 0 8px}
+.section-intro{font-size:14px;line-height:1.7;color:var(--muted);margin:0;max-width:580px}
+.text-link{font-size:13px;font-weight:800;border-bottom:1px solid #999;padding-bottom:5px}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dest-card{border-radius:20px;overflow:hidden;background:white;border:1px solid var(--line);transition:.25s}
+.dest-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.dest-image{height:230px;position:relative;overflow:hidden;background:#ddd}
+.dest-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.dest-card:hover .dest-image img{transform:scale(1.05)}
+.dest-badge{position:absolute;left:15px;top:15px;background:#ffffffeb;border-radius:99px;padding:8px 11px;font-size:10px;font-weight:800;letter-spacing:.6px}
+.dest-body{padding:19px}
+.dest-body h3{font-size:21px;margin:5px 0 8px;letter-spacing:-.5px}
+.dest-body p{font-size:13px;line-height:1.65;color:var(--muted);min-height:43px;margin:0 0 16px}
+.dest-foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dest-foot small{font-size:11px;color:#777}
+.planner-section{background:#f0efeb}
+.planner-layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:20px;align-items:stretch}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px}
+.panel-title{font-size:20px;margin:0 0 7px;letter-spacing:-.6px}
+.panel-desc{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 22px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:11px;font-weight:800;margin-bottom:7px;color:#444}
+.field input,.field select,.field textarea{width:100%;border:1px solid #e5e3de;background:#fbfbfa;padding:13px 14px;border-radius:12px;outline:none;font-size:13px;color:#222}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#8d8a82;box-shadow:0 0 0 3px #9992}
+.result-panel{background:var(--black);border-radius:22px;padding:26px;color:#fff;min-height:100%}
+.result-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.result-top .eyebrow{color:#a6a6a6}
+.result-panel h3{font-size:25px;margin:10px 0 20px;letter-spacing:-.7px}
+.budget-line{border-top:1px solid #ffffff28;padding:14px 0;display:flex;justify-content:space-between;gap:15px;font-size:13px;color:#ddd}
+.budget-line strong{color:#fff;text-align:right}
+.itinerary{margin-top:14px;display:grid;gap:12px}
+.day-card{border:1px solid #ffffff35;border-radius:16px;padding:15px}
+.day-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.day-head b{font-size:13px;letter-spacing:.5px}
+.day-head span{font-size:10px;color:#bbb}
+.stop{border-top:1px solid #ffffff20;padding:12px 0 2px}
+.stop h4{font-size:14px;margin:0 0 6px}
+.stop p{font-size:12px;color:#ccc;line-height:1.55;margin:4px 0}
+.stop .location{color:#e6d4b4}
+.map-section{padding-top:72px}
+.map-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:20px}
+.map-info{background:#111;color:white;border-radius:22px;padding:25px}
+.map-info h3{font-size:22px;margin:10px 0}
+.map-info p{font-size:13px;color:#bbb;line-height:1.7}
+.map-frame{min-height:360px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#eae8e2}
+.map-frame iframe{width:100%;height:100%;min-height:360px;border:0}
+.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.service-card{border:1px solid var(--line);border-radius:20px;padding:23px;background:white;display:flex;flex-direction:column;align-items:flex-start;min-height:210px}
+.service-icon{width:42px;height:42px;border-radius:13px;background:#f0efeb;display:grid;place-items:center;font-size:20px}
+.service-card h3{font-size:19px;margin:17px 0 6px}
+.service-card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 16px}
+.journal-layout{display:grid;grid-template-columns:1fr .85fr;gap:30px}
+.post-list{display:grid;gap:12px}
+.post-item{background:white;border:1px solid var(--line);border-radius:16px;padding:17px}
+.post-item h3{font-size:16px;margin:8px 0}
+.post-item p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.rating{color:#b18a4a;letter-spacing:2px}
+.review-form{background:#f0efeb;border-radius:20px;padding:23px}
+.review-form h3{margin:0 0 15px;font-size:20px}
+.admin-box{border:1px dashed #c9c5bc;border-radius:18px;padding:20px}
+.footer{background:#101010;color:white;padding:40px 0 25px}
+.footer-main{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:30px}
+.footer p{color:#aaa;font-size:13px;line-height:1.7}
+.footer-bottom{border-top:1px solid #ffffff24;padding-top:18px;color:#888;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;z-index:100;background:#0009;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal-card{width:min(450px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:24px;box-shadow:0 25px 80px #0004}
+.modal-head{display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{margin:0;font-size:23px}
+.close{border:0;width:36px;height:36px;border-radius:50%;background:#f1f0ec;font-size:20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#f1f0ec;border-radius:99px;margin:20px 0}
+.tabs button{border:0;background:transparent;padding:10px;border-radius:99px;font-size:12px;font-weight:800}
+.tabs button.active{background:#111;color:white}
+.modal-card .field{margin:12px 0}
+.modal-note{font-size:10px;line-height:1.5;color:#888}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#111;color:white;padding:12px 18px;border-radius:99px;font-size:12px;z-index:120;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-drawer{display:none}
+@media(max-width:850px){
+ .nav-links{gap:14px}.nav-links a{font-size:12px}.hero-panel{min-height:460px}.hero-copy{padding-left:40px}.planner-layout{grid-template-columns:1fr}.map-layout{grid-template-columns:1fr}.map-info{order:1}.map-frame{order:2}.dest-image{height:190px}
+}
+@media(max-width:650px){
+ .container{width:min(100% - 30px,540px)}.topbar{height:66px}.brand{font-size:17px;letter-spacing:2px}.nav-links{display:none}.menu-btn{display:block}.nav-actions>.btn{display:none}
+ .mobile-drawer{display:none;position:absolute;top:66px;left:0;right:0;background:#faf9f6;border-bottom:1px solid var(--line);padding:14px 20px 20px}
+ .mobile-drawer.open{display:grid;gap:0}.mobile-drawer a{padding:13px 2px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+ .mobile-drawer button{margin-top:13px}
+ .hero{padding-top:17px}.hero-panel{min-height:560px;display:block;border-radius:23px}
+ .hero-panel:after{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.18) 100%)}
+ .hero-copy{padding:42px 25px 20px}.hero h1{font-size:52px;letter-spacing:-2.8px;margin:18px 0}.hero p{font-size:14px;line-height:1.7}
+ .hero-side{padding:15px 20px 22px;justify-content:start}.hero-note{width:100%;padding:14px}.hero-note strong{font-size:22px}
+ .hero-meta{margin-top:24px;gap:12px;font-size:10px}
+ .search-wrap{margin-top:13px}.searchbar{grid-template-columns:1fr;padding:12px;border-radius:17px;gap:4px}
+ .input-wrap{border-bottom:1px solid var(--line);padding:0 6px}.searchbar .btn{width:100%}
+ .section{padding:55px 0}.section-head{display:block}.section-head .text-link{display:inline-block;margin-top:14px}
+ .dest-grid{grid-template-columns:1fr;gap:14px}.dest-image{height:215px}.dest-body{padding:17px}
+ .planner-section{padding:52px 0}.panel,.result-panel{padding:19px;border-radius:18px}.form-grid{grid-template-columns:1fr 1fr;gap:11px}
+ .field input,.field select{padding:12px 10px;font-size:12px}.result-panel h3{font-size:22px}.budget-line{font-size:12px}
+ .map-frame,.map-frame iframe{min-height:300px}.map-info{padding:20px}.service-grid{grid-template-columns:1fr}
+ .journal-layout{grid-template-columns:1fr;gap:18px}.review-form{padding:19px}
+ .footer-main{display:block}.footer-bottom{display:block;line-height:1.8}
+}
+@media(max-width:360px){.hero h1{font-size:44px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title">PHATS TRAVEL</h1>
+<header class="topbar">
+ <div class="container nav-inner">
+  <a class="brand" href="#">PHATS <span>TRAVEL</span></a>
+  <nav class="nav-links" aria-label="Điều hướng">
+   <a href="#places">Điểm đến</a><a href="#planner">Lịch trình</a><a href="#map">Bản đồ</a><a href="#journal">Kinh nghiệm</a><a href="#services">Dịch vụ</a>
+  </nav>
+  <div class="nav-actions">
+   <button class="btn btn-outline btn-small" id="accountButton" onclick="openAuth()">Đăng nhập / Đăng ký</button>
+   <button class="menu-btn" aria-label="Mở menu" onclick="toggleMenu()">☰</button>
+  </div>
+ </div>
+ <div class="mobile-drawer" id="mobileDrawer">
+  <a href="#places" onclick="toggleMenu(false)">Điểm đến</a><a href="#planner" onclick="toggleMenu(false)">Lịch trình</a><a href="#map" onclick="toggleMenu(false)">Bản đồ du lịch</a><a href="#journal" onclick="toggleMenu(false)">Kinh nghiệm</a><a href="#services" onclick="toggleMenu(false)">Đặt dịch vụ</a>
+  <button class="btn" onclick="openAuth();toggleMenu(false)">Đăng nhập / Đăng ký</button>
+ </div>
 </header>
-<div class="bar">
-<a href="#" class="logo">PHATS TRAVEL</a>
-<a href="#places">Điểm đến</a><a href="#planner">Lịch trình</a><a
-href="#map">Bản đồ</a><a href="#stories">Kinh nghiệm</a><a
-href="#admin">Quản trị</a>
-<div style="display:flex;gap:8px;align-items:center">
-Đăng nhập / Đăng ký
-☰
-</div>
-</div>
+
+<main>
 <section class="hero">
-<div>
-<div class="eyebrow">
-DISCOVER · PLAN · EXPERIENCE
-</div>
-<h1 id="đi-xa-hơn.-trải-nghiệm-sâu-hơn.">Đi xa hơn.<br />
-Trải nghiệm sâu hơn.</h1>
-<p>Khám phá điểm đến, xây dựng lịch trình và quản lý ngân sách chuyến đi
-của bạn trên một nền tảng.</p>
-<a href="#planner" class="btn">Lập kế hoạch ngay ↗</a>
-</div>
-<div class="art">
-THE WORLD<br />
-IS YOURS.
-</div>
+ <div class="container">
+  <div class="hero-panel">
+   <div class="hero-copy">
+    <div class="eyebrow">DISCOVER · PLAN · EXPERIENCE</div>
+    <h1>Đi xa hơn.<br>Trải nghiệm<br>sâu hơn.</h1>
+    <p>Khám phá những vùng đất mới, tạo lịch trình riêng và kiểm soát ngân sách chuyến đi chỉ trong một nơi.</p>
+    <a class="btn btn-white" href="#planner">Bắt đầu lên kế hoạch <span>↗</span></a>
+    <div class="hero-meta"><span>✦ Điểm đến chọn lọc</span><span>✦ Lịch trình cá nhân</span><span>✦ Ngân sách rõ ràng</span></div>
+   </div>
+   <div class="hero-side"><div class="hero-note"><div class="eyebrow">YOUR NEXT JOURNEY</div><strong>THE WORLD<br>IS YOURS.</strong><small>Mỗi hành trình đều bắt đầu từ một lựa chọn.</small></div></div>
+  </div>
+  <div class="search-wrap">
+   <div class="searchbar">
+    <div class="input-wrap"><span class="symbol">⌕</span><input id="searchInput" placeholder="Bạn muốn khám phá nơi nào?"></div>
+    <div class="input-wrap"><span class="symbol">⌖</span><select id="categorySelect"><option value="all">Tất cả trải nghiệm</option><option value="culture">Văn hóa & lịch sử</option><option value="nature">Thiên nhiên & nghỉ dưỡng</option><option value="food">Ẩm thực</option></select></div>
+    <button class="btn" onclick="searchDestinations()">Khám phá ngay <span>→</span></button>
+   </div>
+  </div>
+ </div>
 </section>
-<div class="search">
-<div class="searchrow">
-Tất cả trải nghiệmThiên nhiênVăn hóaẨm thực
-Khám phá
-</div>
-</div>
-<section id="places">
-<div class="eyebrow">
-EXPLORE DESTINATIONS
-</div>
-<h2 id="điểm-đến-nổi-bật">Điểm đến nổi bật</h2>
-<p>Dữ liệu mẫu để bạn thử giao diện.</p>
-<div id="cards" class="cards">
-<div class="photo">
-MIỀN TÂY · VIỆT NAM
-</div>
-<div class="body">
-<span class="tag">Văn hóa · Ẩm thực</span>
-<h3 id="bạc-liêu">Bạc Liêu</h3>
-<p>Khám phá kiến trúc, văn hóa miền Tây và những điểm đến đặc trưng.</p>
-Lên lịch trình
-</div>
-<div class="photo">
-TÂY NGUYÊN · VIỆT NAM
-</div>
-<div class="body">
-<span class="tag">Thiên nhiên · Nghỉ dưỡng</span>
-<h3 id="đà-lạt">Đà Lạt</h3>
-<p>Không khí mát lành, cảnh quan cao nguyên và cà phê.</p>
-Lên lịch trình
-</div>
-<div class="photo">
-MIỀN TRUNG · VIỆT NAM
-</div>
-<div class="body">
-<span class="tag">Biển · Thành phố</span>
-<h3 id="đà-nẵng">Đà Nẵng</h3>
-<p>Kết hợp nghỉ dưỡng biển, ẩm thực và khám phá thành phố.</p>
-Lên lịch trình
-</div>
-</div>
-</section>
-<section id="planner">
-<div class="eyebrow">
-SMART TRIP PLANNER
-</div>
-<h2 id="lập-lịch-trình-tính-ngân-sách">Lập lịch trình &amp; tính ngân
-sách</h2>
-<div class="planner">
-<div class="panel">
-<div class="fields">
-<div class="field full">
-Điểm đến
-</div>
-<div class="field">
-Số ngày
-</div>
-<div class="field">
-Số người
-</div>
-<div class="field">
-Ngân sách/người (VNĐ)
-</div>
-<div class="field">
-Phong cáchThoải máiTiết kiệmCao cấpKhám phá
-</div>
-<div class="field full">
-Tạo lịch trình tự động
-</div>
-</div>
-</div>
-<div class="result">
-<div class="eyebrow" style="color:#aaa">
-YOUR TRIP OVERVIEW
-</div>
-<h3 id="hành-trình-của-bạn">Hành trình của bạn</h3>
-<div class="stat">
-<span>Điểm đến</span><strong>Bạc Liêu</strong>
-</div>
-<div class="stat">
-<span>Thời lượng</span><strong>3 ngày · 2 người</strong>
-</div>
-<div class="stat">
-<span>Tổng ngân sách</span><strong>6.000.000đ</strong>
-</div>
-<div id="daysout">
 
-</div>
-</div>
-</div>
+<section class="section" id="places">
+ <div class="container">
+  <div class="section-head"><div><div class="section-kicker">Explore destinations</div><h2>Điểm đến nổi bật</h2><p class="section-intro">Chọn một nơi bạn muốn đến. PHATS TRAVEL giúp bạn bắt đầu lên kế hoạch cho hành trình.</p></div><a class="text-link" href="#planner">Tạo chuyến đi của tôi ↗</a></div>
+  <div class="dest-grid" id="destinationGrid">
+   <article class="dest-card" data-name="Bạc Liêu" data-category="culture food">
+    <div class="dest-image"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Cảnh biển" loading="lazy"><span class="dest-badge">MIỀN TÂY · VIỆT NAM</span></div>
+    <div class="dest-body"><div class="section-kicker">Văn hóa · Ẩm thực</div><h3>Bạc Liêu</h3><p>Khám phá kiến trúc, văn hóa Khmer, cảnh biển và những câu chuyện miền Tây.</p><div class="dest-foot"><small>Gợi ý hành trình 2–3 ngày</small><button class="btn btn-outline btn-small" onclick="chooseDestination('Bạc Liêu')">Khám phá ↗</button></div></div>
+   </article>
+   <article class="dest-card" data-name="Đà Lạt" data-category="nature food">
+    <div class="dest-image"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Hồ và núi" loading="lazy"><span class="dest-badge">TÂY NGUYÊN · VIỆT NAM</span></div>
+    <div class="dest-body"><div class="section-kicker">Thiên nhiên · Nghỉ dưỡng</div><h3>Đà Lạt</h3><p>Không khí cao nguyên, rừng thông, hồ nước và những quán cà phê đặc trưng.</p><div class="dest-foot"><small>Gợi ý hành trình 3–4 ngày</small><button class="btn btn-outline btn-small" onclick="chooseDestination('Đà Lạt')">Khám phá ↗</button></div></div>
+   </article>
+   <article class="dest-card" data-name="Đà Nẵng" data-category="nature food">
+    <div class="dest-image"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Phong cảnh thiên nhiên" loading="lazy"><span class="dest-badge">MIỀN TRUNG · VIỆT NAM</span></div>
+    <div class="dest-body"><div class="section-kicker">Biển · Thành phố</div><h3>Đà Nẵng</h3><p>Kết hợp nghỉ dưỡng biển, khám phá thành phố và thưởng thức ẩm thực miền Trung.</p><div class="dest-foot"><small>Gợi ý hành trình 3–5 ngày</small><button class="btn btn-outline btn-small" onclick="chooseDestination('Đà Nẵng')">Khám phá ↗</button></div></div>
+   </article>
+  </div>
+ </div>
 </section>
-<section id="map">
-<div class="eyebrow">
-EXPLORE NEARBY
-</div>
-<h2 id="bản-đồ-du-lịch">Bản đồ du lịch</h2>
-<div class="map">
-<div>
-<strong>⌖ Bản đồ PHATS TRAVEL</strong>
-<p>Phiên bản tiếp theo có thể tích hợp OpenStreetMap miễn phí để hiển
-thị điểm đến và tuyến đường.</p>
-</div>
-</div>
-</section>
-<section class="cols">
-<div>
-<div class="eyebrow">
-STAY &amp; GO
-</div>
-<h2 id="đặt-khách-sạn-và-vé">Đặt khách sạn và vé</h2>
-<p>Liên kết nhà cung cấp bên ngoài; chưa phải đặt chỗ trực tiếp.</p>
-<section id="khách-sạn" class="panel">
-<h3>Khách sạn</h3>
-<a href="https://www.booking.com/" class="btn light" target="_blank"
-rel="noopener">Tìm khách sạn ↗</a>
-</section>
-<br />
 
-<section id="vé-máy-bay" class="panel">
-<h3>Vé máy bay</h3>
-<a href="https://www.google.com/travel/flights" class="btn light"
-target="_blank" rel="noopener">Tìm vé máy bay ↗</a>
+<section class="section planner-section" id="planner">
+ <div class="container">
+  <div class="section-head"><div><div class="section-kicker">Smart trip planner</div><h2>Lên lịch trình của riêng bạn</h2><p class="section-intro">Chọn điểm đến, thời gian và ngân sách. Bạn sẽ nhận được kế hoạch tham khảo theo từng ngày.</p></div></div>
+  <div class="planner-layout">
+   <div class="panel">
+    <h3 class="panel-title">Thông tin chuyến đi</h3><p class="panel-desc">Điền các thông tin cơ bản để bắt đầu.</p>
+    <div class="form-grid">
+     <div class="field full"><label>ĐIỂM ĐẾN</label><input id="tripDestination" value="Bạc Liêu" placeholder="Ví dụ: Bạc Liêu"></div>
+     <div class="field"><label>SỐ NGÀY</label><input id="tripDays" type="number" min="1" max="14" value="3"></div>
+     <div class="field"><label>SỐ NGƯỜI</label><input id="tripPeople" type="number" min="1" max="20" value="2"></div>
+     <div class="field"><label>NGÂN SÁCH / NGƯỜI</label><input id="tripBudget" type="number" min="0" value="3000000"></div>
+     <div class="field"><label>PHONG CÁCH</label><select id="tripStyle"><option>Thoải mái</option><option>Tiết kiệm</option><option>Cao cấp</option><option>Khám phá</option></select></div>
+     <div class="field full"><button class="btn" style="width:100%" onclick="generatePlan()">Tạo lịch trình tự động <span>✦</span></button></div>
+    </div>
+   </div>
+   <div class="result-panel">
+    <div class="result-top"><div><div class="eyebrow">Your trip overview</div><h3>Hành trình của bạn</h3></div><span style="font-size:24px">✦</span></div>
+    <div class="budget-line"><span>Điểm đến</span><strong id="resultDestination">Bạc Liêu</strong></div>
+    <div class="budget-line"><span>Thời lượng</span><strong id="resultDuration">3 ngày · 2 người</strong></div>
+    <div class="budget-line"><span>Tổng ngân sách dự kiến</span><strong id="resultTotal">6.000.000đ</strong></div>
+    <div class="itinerary" id="itinerary"></div>
+    <p style="font-size:10px;color:#aaa;line-height:1.5;margin:14px 0 0">Lịch trình và chi phí chỉ mang tính tham khảo. Vui lòng xác minh giờ mở cửa, giá vé và tình trạng đường đi trước chuyến đi.</p>
+   </div>
+  </div>
+ </div>
 </section>
-</div>
-<div id="stories">
-<div class="eyebrow">
-TRAVEL JOURNAL
-</div>
-<h2 id="kinh-nghiệm-du-lịch">Kinh nghiệm du lịch</h2>
-<p>Chia sẻ trải nghiệm và đánh giá điểm đến.</p>
-<div id="posts">
 
-</div>
-＋ Viết bài chia sẻ
-</div>
+<section class="section map-section" id="map">
+ <div class="container">
+  <div class="section-head"><div><div class="section-kicker">Explore nearby</div><h2>Bản đồ hành trình</h2><p class="section-intro">Xem khu vực điểm đến và mở chỉ đường đến từng địa điểm trong lịch trình.</p></div></div>
+  <div class="map-layout">
+   <div class="map-info"><div class="eyebrow">TRIP LOCATION</div><h3 id="mapHeading">Bạc Liêu, Việt Nam</h3><p id="mapDescription">Bản đồ hiển thị khu vực điểm đến. Chọn một địa điểm trong lịch trình để mở vị trí trên Google Maps.</p><a class="btn btn-white" id="openMapLink" href="https://www.google.com/maps/search/?api=1&query=Bac+Lieu+Vietnam" target="_blank" rel="noopener">Mở Google Maps ↗</a></div>
+   <div class="map-frame"><iframe id="mapFrame" title="Bản đồ điểm đến" loading="lazy" src="https://www.google.com/maps?q=Bac%20Lieu%20Vietnam&output=embed"></iframe></div>
+  </div>
+ </div>
 </section>
-<section id="admin">
-<div class="eyebrow">
-WORKSPACE
-</div>
-<h2 id="quản-trị-nội-dung">Quản trị nội dung</h2>
-<div class="panel">
-<p>Đăng nhập demo cục bộ. Không dùng mật khẩu này cho website thật.</p>
-<div class="fields">
-<div class="field">
-Tài khoản
-</div>
-<div class="field">
-Mật khẩu
-</div>
-</div>
-Đăng nhập quản trị
-<div id="tools" style="display:none">
-Tạo bài viết
-Xóa bài viết local
-</div>
-</div>
+
+<section class="section" id="services">
+ <div class="container">
+  <div class="section-head"><div><div class="section-kicker">Stay · Move · Discover</div><h2>Dịch vụ cho chuyến đi</h2><p class="section-intro">Tham khảo khách sạn và vé từ các nền tảng cung cấp dịch vụ. PHATS TRAVEL chưa trực tiếp xử lý thanh toán hoặc xác nhận chỗ.</p></div></div>
+  <div class="service-grid">
+   <article class="service-card"><div class="service-icon">⌂</div><h3>Khách sạn & lưu trú</h3><p>Tìm khách sạn, resort hoặc homestay phù hợp với ngân sách và phong cách chuyến đi.</p><a class="btn btn-outline btn-small" href="https://www.booking.com/" target="_blank" rel="noopener">Tìm nơi lưu trú ↗</a></article>
+   <article class="service-card"><div class="service-icon">✈</div><h3>Vé máy bay & di chuyển</h3><p>Tham khảo chuyến bay và lựa chọn phương tiện để đến điểm du lịch.</p><a class="btn btn-outline btn-small" href="https://www.google.com/travel/flights" target="_blank" rel="noopener">Tìm chuyến bay ↗</a></article>
+  </div>
+ </div>
 </section>
-<div class="foot">
-<div>
-<strong>PHATS TRAVEL</strong>
-<p>Plan less. Experience more.</p>
-</div>
-<span class="small">© 2026 PHATS TRAVEL · MVP</span>
-</div>
-<div id="modal" class="modal">
-<div class="modalbox">
-✕
-<h3 id="chia-sẻ-kinh-nghiệm">Chia sẻ kinh nghiệm</h3>
-Tiêu đềĐiểm đếnNội dung
-Đánh giá★★★★★ 5/5★★★★☆ 4/5★★★☆☆ 3/5★★☆☆☆ 2/5★☆☆☆☆ 1/5
-Đăng bài
-</div>
-</div>
-<div id="authModal" class="modal">
-<div class="modalbox">
-✕
-<h3 id="authTitle">Đăng nhập PHATS TRAVEL</h3>
-<div class="auth-tabs">
-Đăng nhập
-Đăng ký
-</div>
-Tên người dùngEmailMật khẩu
-Đăng nhập
-<p>Bản demo lưu tài khoản trên trình duyệt hiện tại. Không dùng mật khẩu
-thật; cần backend và mã hóa an toàn trước khi mở công khai.</p>
-</div>
-</div>
+
+<section class="section" id="journal" style="background:#f0efeb">
+ <div class="container">
+  <div class="section-head"><div><div class="section-kicker">Travel journal</div><h2>Chia sẻ trải nghiệm</h2><p class="section-intro">Đăng bài, kể lại chuyến đi và để lại đánh giá cho cộng đồng du lịch.</p></div></div>
+  <div class="journal-layout">
+   <div><div class="post-list" id="postList"><div class="post-item"><div class="rating">★★★★★</div><h3>Chưa có bài chia sẻ nào</h3><p>Hãy là người đầu tiên chia sẻ trải nghiệm du lịch của bạn.</p></div></div></div>
+   <div class="review-form"><h3>Viết bài đánh giá</h3><div class="field"><label>TIÊU ĐỀ</label><input id="postTitle" placeholder="Ví dụ: Một ngày khám phá Bạc Liêu"></div><div class="field"><label>ĐIỂM ĐẾN</label><input id="postPlace" placeholder="Tên địa điểm"></div><div class="field"><label>ĐÁNH GIÁ</label><select id="postRating"><option value="5">★★★★★ · 5/5</option><option value="4">★★★★☆ · 4/5</option><option value="3">★★★☆☆ · 3/5</option><option value="2">★★☆☆☆ · 2/5</option><option value="1">★☆☆☆☆ · 1/5</option></select></div><div class="field"><label>NỘI DUNG</label><textarea id="postContent" rows="4" placeholder="Chia sẻ trải nghiệm của bạn..."></textarea></div><button class="btn" style="width:100%" onclick="publishPost()">Đăng bài chia sẻ</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="admin">
+ <div class="container">
+  <div class="section-head"><div><div class="section-kicker">Workspace</div><h2>Khu vực quản trị</h2><p class="section-intro">Trang demo để thử thao tác quản lý nội dung trên thiết bị này.</p></div></div>
+  <div class="admin-box"><div class="field" style="max-width:360px"><label>TÀI KHOẢN ADMIN DEMO</label><input id="adminUser" value="admin"></div><div class="field" style="max-width:360px;margin-top:12px"><label>MẬT KHẨU</label><input id="adminPass" type="password" placeholder="Nhập mật khẩu demo"></div><button class="btn btn-small" style="margin-top:14px" onclick="adminLogin()">Đăng nhập quản trị</button><p id="adminMessage" class="section-intro" style="margin-top:10px"></p><div id="adminTools" style="display:none;margin-top:14px"><button class="btn btn-outline btn-small" onclick="clearLocalPosts()">Xóa bài viết demo trên thiết bị</button></div></div>
+ </div>
+</section>
+</main>
+
+<footer class="footer"><div class="container"><div class="footer-main"><div><a class="brand" href="#">PHATS <span>TRAVEL</span></a><p>Plan less. Experience more.<br>Khởi đầu hành trình của bạn cùng PHATS TRAVEL.</p></div><div><div class="eyebrow">EXPLORE MORE</div><p><a href="#places">Điểm đến</a> · <a href="#planner">Lập lịch trình</a> · <a href="#journal">Chia sẻ</a></p></div></div><div class="footer-bottom"><span>© 2026 PHATS TRAVEL · Bản thử nghiệm</span><span>Thiết kế tối ưu cho iPhone và máy tính</span></div></div></footer>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="modal-card"><div class="modal-head"><h3 id="authTitle">Chào mừng trở lại</h3><button class="close" onclick="closeAuth()" aria-label="Đóng">×</button></div><div class="tabs"><button id="loginTab" class="active" onclick="setAuthMode('login')">Đăng nhập</button><button id="registerTab" onclick="setAuthMode('register')">Đăng ký</button></div><div class="field" id="nameField" style="display:none"><label>TÊN HIỂN THỊ</label><input id="authName" placeholder="Tên của bạn"></div><div class="field"><label>EMAIL</label><input id="authEmail" type="email" autocomplete="email" placeholder="email@example.com"></div><div class="field"><label>MẬT KHẨU</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Tối thiểu 6 ký tự"></div><button class="btn" id="authSubmit" style="width:100%;margin-top:8px" onclick="submitAuth()">Đăng nhập</button><p class="modal-note" id="authMessage" aria-live="polite"></p><p class="modal-note">Đây là đăng nhập minh họa lưu trong trình duyệt của thiết bị. Không dùng mật khẩu quan trọng. Cần máy chủ và xác thực an toàn trước khi mở cho khách hàng thật.</p></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('vi-VN').format(Math.max(0,n))+'đ';
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400);}
+function toggleMenu(force){const d=$('mobileDrawer');d.classList.toggle('open',typeof force==='boolean'?force:!d.classList.contains('open'));}
+function chooseDestination(name){$('tripDestination').value=name;generatePlan();$('planner').scrollIntoView({behavior:'smooth'});}
+function searchDestinations(){const q=$('searchInput').value.toLowerCase().trim(),cat=$('categorySelect').value;let shown=0;document.querySelectorAll('.dest-card').forEach(card=>{const name=card.dataset.name.toLowerCase(),cats=card.dataset.category;const ok=(!q||name.includes(q))&&(cat==='all'||cats.includes(cat));card.style.display=ok?'':'none';if(ok)shown++;});$('places').scrollIntoView({behavior:'smooth'});if(!shown)toast('Chưa có điểm đến phù hợp trong danh sách mẫu.');}
+function stop(name,area,desc){return {name,area,desc};}
+const bacLieuPlan=[
+ [stop('Nhà Công tử Bạc Liêu','Số 13 Điện Biên Phủ, phường 3, Bạc Liêu','Tham quan ngôi nhà cổ, tìm hiểu kiến trúc và câu chuyện về Công tử Bạc Liêu.'),stop('Quảng trường Hùng Vương – Nhà hát Cao Văn Lầu','Đường Nguyễn Tất Thành, Bạc Liêu','Dạo quảng trường, ngắm kiến trúc nhà hát và chụp ảnh vào buổi chiều.')],
+ [stop('Điện gió Bạc Liêu','Khu vực ven biển Vĩnh Trạch Đông, Bạc Liêu','Ngắm các trụ turbine gió ven biển. Kiểm tra khu vực được phép tham quan trước khi đi.'),stop('Chùa Xiêm Cán','Ấp Biển Đông B, Vĩnh Trạch Đông, Bạc Liêu','Tìm hiểu kiến trúc Khmer và văn hóa Phật giáo Nam Bộ; ăn mặc lịch sự khi vào chùa.')],
+ [stop('Quan Âm Phật Đài','Khu Nhà Mát, Bạc Liêu','Tham quan công trình tâm linh ven biển, giữ trật tự và tôn trọng không gian thờ tự.'),stop('Khu lưu niệm nghệ thuật Đờn ca tài tử Nam Bộ và nhạc sĩ Cao Văn Lầu','Thành phố Bạc Liêu','Tìm hiểu nghệ thuật đờn ca tài tử và dấu ấn âm nhạc của địa phương.')],
+];
+const genericPlan=[
+ [stop('Khám phá khu vực trung tâm','Trung tâm thành phố / khu vực điểm đến','Đi bộ tham quan, tìm hiểu đời sống địa phương và chụp ảnh.'),stop('Thưởng thức ẩm thực địa phương','Các tuyến phố ẩm thực','Tìm món đặc sản, hỏi giá trước khi gọi món.')],
+ [stop('Điểm tham quan nổi bật','Tra cứu vị trí trên bản đồ','Chọn điểm tham quan phù hợp và kiểm tra giờ mở cửa, giá vé trước khi đi.'),stop('Trải nghiệm văn hóa địa phương','Khu vực trung tâm','Tham quan chợ hoặc không gian văn hóa của địa phương.')],
+ [stop('Mua đặc sản và thư giãn','Chợ hoặc cửa hàng đặc sản','Mua quà, nghỉ ngơi và chuẩn bị hành lý.')],
+];
+function generatePlan(){
+ const dest=$('tripDestination').value.trim()||'Điểm đến',days=Math.max(1,Math.min(14,Number($('tripDays').value)||1)),people=Math.max(1,Number($('tripPeople').value)||1),budget=Math.max(0,Number($('tripBudget').value)||0);
+ $('resultDestination').textContent=dest;$('resultDuration').textContent=days+' ngày · '+people+' người';$('resultTotal').textContent=money(budget*people);
+ const data=dest.toLowerCase().includes('bạc liêu')?bacLieuPlan:genericPlan;
+ $('itinerary').innerHTML=Array.from({length:days},(_,i)=>{const stops=data[i%data.length];return `<article class="day-card"><div class="day-head"><b>NGÀY ${i+1}</b><span>${safe(dest.toUpperCase())}</span></div>${stops.map((x,j)=>{const query=encodeURIComponent(x.name+' '+x.area);return `<div class="stop"><h4>${j+1}. ${safe(x.name)}</h4><p class="location">⌖ ${safe(x.area)}</p><p>${safe(x.desc)}</p><a class="text-link" style="display:inline-block;margin-top:5px;color:#fff;border-color:#999" href="https://www.google.com/maps/search/?api=1&query=${query}" target="_blank" rel="noopener">Xem vị trí & chỉ đường ↗</a></div>`;}).join('')}</article>`;}).join('');
+ const query=encodeURIComponent(dest+' Việt Nam');$('mapHeading').textContent=dest+', Việt Nam';$('mapDescription').textContent='Bản đồ khu vực '+dest+'. Mở chỉ đường tới từng địa điểm bằng liên kết trong lịch trình.';$('openMapLink').href='https://www.google.com/maps/search/?api=1&query='+query;$('mapFrame').src='https://www.google.com/maps?q='+query+'&output=embed';
+}
+function loadPosts(){try{return JSON.parse(localStorage.getItem('phats_travel_posts')||'[]')}catch(e){return [];}}
+function renderPosts(){const p=loadPosts();$('postList').innerHTML=p.length?p.slice().reverse().map(x=>`<article class="post-item"><div class="rating">${'★'.repeat(x.rating)}${'☆'.repeat(5-x.rating)}</div><div class="section-kicker">${safe(x.place)}</div><h3>${safe(x.title)}</h3><p>${safe(x.content)}</p></article>`).join(''):'<article class="post-item"><div class="rating">☆☆☆☆☆</div><h3>Chưa có bài chia sẻ nào</h3><p>Hãy là người đầu tiên chia sẻ trải nghiệm du lịch của bạn.</p></article>';}
+function publishPost(){const title=$('postTitle').value.trim(),place=$('postPlace').value.trim(),content=$('postContent').value.trim(),rating=Number($('postRating').value);if(!title||!place||!content){toast('Vui lòng điền đủ tiêu đề, điểm đến và nội dung.');return;}const posts=loadPosts();posts.push({title,place,content,rating,createdAt:new Date().toISOString()});localStorage.setItem('phats_travel_posts',JSON.stringify(posts));$('postTitle').value='';$('postPlace').value='';$('postContent').value='';renderPosts();toast('Đã lưu bài viết trên thiết bị này.');}
+let authMode='login';
+function openAuth(){ $('authModal').classList.add('show');document.body.classList.add('lock');$('authMessage').textContent='';}
+function closeAuth(){ $('authModal').classList.remove('show');document.body.classList.remove('lock');}
+function setAuthMode(mode){authMode=mode;$('loginTab').classList.toggle('active',mode==='login');$('registerTab').classList.toggle('active',mode==='register');$('nameField').style.display=mode==='register'?'block':'none';$('authTitle').textContent=mode==='login'?'Chào mừng trở lại':'Tạo tài khoản mới';$('authSubmit').textContent=mode==='login'?'Đăng nhập':'Tạo tài khoản';$('authMessage').textContent='';}
+function getUsers(){try{return JSON.parse(localStorage.getItem('phats_travel_users')||'[]')}catch(e){return [];}}
+function submitAuth(){const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value,name=$('authName').value.trim();if(!email||password.length<6){$('authMessage').textContent='Nhập email hợp lệ và mật khẩu ít nhất 6 ký tự.';return;}let users=getUsers(),user=users.find(u=>u.email===email);if(authMode==='register'){if(user){$('authMessage').textContent='Email này đã có tài khoản trên thiết bị.';return;}users.push({name:name||email.split('@')[0],email,password});localStorage.setItem('phats_travel_users',JSON.stringify(users));$('authMessage').textContent='Đăng ký thành công. Bây giờ bạn có thể đăng nhập.';setAuthMode('login');$('authEmail').value=email;return;}if(!user||user.password!==password){$('authMessage').textContent='Email hoặc mật khẩu không chính xác.';return;}const session={name:user.name,email:user.email};localStorage.setItem('phats_travel_session',JSON.stringify(session));updateAccountButton();$('authMessage').textContent='Đăng nhập thành công.';setTimeout(closeAuth,700);}
+function updateAccountButton(){try{const u=JSON.parse(localStorage.getItem('phats_travel_session')||'null');$('accountButton').textContent=u?'Xin chào, '+u.name:'Đăng nhập / Đăng ký';}catch(e){}}
+function adminLogin(){if($('adminUser').value==='admin'&&$('adminPass').value==='phats123'){$('adminMessage').textContent='Đăng nhập demo thành công.';$('adminTools').style.display='block';}else $('adminMessage').textContent='Thông tin đăng nhập demo không đúng.';}
+function clearLocalPosts(){if(confirm('Xóa toàn bộ bài viết demo lưu trên thiết bị này?')){localStorage.removeItem('phats_travel_posts');renderPosts();toast('Đã xóa bài viết demo.');}}
+$('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))closeAuth();});
+generatePlan();renderPosts();updateAccountButton();setAuthMode('login');
+</script>
 </body>
 </html>
