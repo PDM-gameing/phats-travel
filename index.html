@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101010">
 <meta name="description" content="PHATS TRAVEL - Khám phá điểm đến, lên lịch trình và quản lý ngân sách chuyến đi.">
-<title>PHATS TRAVEL — Đi xa hơn, trải nghiệm sâu hơn</title>
+<title>PHATS TRAVEL V4 — Hành trình của bạn</title>
 <style>
 :root{
  --black:#101010;--ink:#171717;--white:#fff;--paper:#faf9f6;--muted:#77746f;
@@ -159,22 +159,74 @@ img{display:block;max-width:100%}
  .footer-main{display:block}.footer-bottom{display:block;line-height:1.8}
 }
 @media(max-width:360px){.hero h1{font-size:44px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+/* PHATS TRAVEL V4 additions */
+.account-chip{display:flex;align-items:center;gap:9px}
+.account-name{font-size:12px;font-weight:800;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.visited-section{background:#f0efeb}
+.visited-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:20px;align-items:stretch}
+.vn-map-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column}
+.vn-map-card svg{width:100%;height:auto;max-height:520px}
+.vn-map-card .map-shape{fill:#d8d8d5;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+.vn-map-card .map-dot{fill:#aaa;stroke:#fff;stroke-width:2;cursor:pointer;transition:.2s}
+.vn-map-card .map-dot.visited{fill:#b58d4e;stroke:#6f542b}
+.vn-map-card .map-dot:focus{outline:none;stroke:#111;stroke-width:4}
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:#666;margin-top:10px}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#aaa;margin-right:5px}
+.legend-dot.done{background:#b58d4e}
+.visit-stats{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}
+.visit-stats strong{font-size:25px}
+.progress-track{height:8px;background:#e9e7e1;border-radius:99px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;width:0;background:#b58d4e;border-radius:99px;transition:width .25s}
+.province-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px}
+.region-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.region-tabs button{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:99px;font-size:11px;font-weight:800}
+.region-tabs button.active{background:#111;color:#fff;border-color:#111}
+.province-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:440px;overflow:auto;padding-right:3px}
+.province-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:10px;border-radius:11px;font-size:12px;background:#fff}
+.province-item.checked{background:#f6f0e6;border-color:#d5bd94}
+.province-item input{accent-color:#a98142;width:16px;height:16px;flex:none}
+.province-item span{line-height:1.3}
+.province-item small{display:block;color:#888;font-size:9px;margin-top:3px}
+.travel-guide{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:20px}
+.guide-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.guide-actions a{border:1px solid var(--line);border-radius:12px;padding:12px 9px;font-size:11px;font-weight:800;text-align:center;background:#faf9f6}
+.guide-actions a:hover{background:#111;color:#fff}
+.guide-note{font-size:11px;line-height:1.6;color:#777;margin:12px 0 0}
+@media(max-width:650px){
+ .visited-layout{grid-template-columns:1fr}
+ .vn-map-card{padding:16px}
+ .vn-map-card svg{max-height:390px}
+ .province-grid{grid-template-columns:1fr 1fr;max-height:390px}
+ .guide-actions{grid-template-columns:1fr}
+ .account-name{max-width:90px}
+}
+
 </style>
+
+<meta name="theme-color" content="#092d62">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PHATS TRAVEL">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+
 </head>
 <body>
 <header class="topbar">
  <div class="container nav-inner">
   <a class="brand" href="#">PHATS <span>TRAVEL</span></a>
   <nav class="nav-links" aria-label="Điều hướng">
-   <a href="#places">Điểm đến</a><a href="#planner">Lịch trình</a><a href="#map">Bản đồ</a><a href="#journal">Kinh nghiệm</a><a href="#services">Dịch vụ</a>
+   <a href="#places">Điểm đến</a><a href="#planner">Lịch trình</a><a href="#map">Bản đồ</a><a href="#visited">Đã đến</a><a href="#journal">Kinh nghiệm</a><a href="#services">Dịch vụ</a>
   </nav>
   <div class="nav-actions">
-   <button class="btn btn-outline btn-small" id="accountButton" onclick="openAuth()">Đăng nhập / Đăng ký</button>
+   <div class="account-chip"><span class="account-name" id="accountName" style="display:none"></span><button class="btn btn-outline btn-small" id="accountButton" onclick="handleAccountAction()">Đăng nhập / Đăng ký</button><button class="btn btn-small" id="logoutButton" style="display:none" onclick="logoutUser()">Đăng xuất</button></div>
    <button class="menu-btn" aria-label="Mở menu" onclick="toggleMenu()">☰</button>
   </div>
  </div>
  <div class="mobile-drawer" id="mobileDrawer">
-  <a href="#places" onclick="toggleMenu(false)">Điểm đến</a><a href="#planner" onclick="toggleMenu(false)">Lịch trình</a><a href="#map" onclick="toggleMenu(false)">Bản đồ du lịch</a><a href="#journal" onclick="toggleMenu(false)">Kinh nghiệm</a><a href="#services" onclick="toggleMenu(false)">Đặt dịch vụ</a>
+  <a href="#places" onclick="toggleMenu(false)">Điểm đến</a><a href="#planner" onclick="toggleMenu(false)">Lịch trình</a><a href="#map" onclick="toggleMenu(false)">Bản đồ du lịch</a><a href="#visited" onclick="toggleMenu(false)">Nơi đã đến</a><a href="#journal" onclick="toggleMenu(false)">Kinh nghiệm</a><a href="#services" onclick="toggleMenu(false)">Đặt dịch vụ</a>
   <button class="btn" onclick="openAuth();toggleMenu(false)">Đăng nhập / Đăng ký</button>
  </div>
 </header>
@@ -249,6 +301,42 @@ img{display:block;max-width:100%}
  </div>
 </section>
 
+
+<section class="section visited-section" id="visited">
+ <div class="container">
+  <div class="section-head"><div><div class="section-kicker">My travel footprint</div><h2>Bản đồ những nơi bạn đã đến</h2><p class="section-intro">Đánh dấu từng tỉnh/thành bạn đã khám phá. Khu vực đã đến sẽ chuyển từ xám sang màu vàng đồng trên bản đồ hành trình cá nhân.</p></div></div>
+  <div class="visited-layout">
+   <div class="vn-map-card">
+    <div class="section-kicker">VIETNAM · MY JOURNEY</div>
+    <div class="visit-stats"><div><strong id="visitedCount">0/63</strong><div class="section-intro">Tỉnh/thành đã ghé thăm</div></div><span style="font-size:28px">⌖</span></div>
+    <div class="progress-track"><div class="progress-fill" id="visitProgress"></div></div>
+    <svg viewBox="0 0 360 650" role="img" aria-label="Sơ đồ bản đồ Việt Nam, các điểm đã đến được tô màu vàng đồng">
+      <path class="map-shape" d="M154 24 L183 35 L196 60 L188 83 L207 102 L196 124 L215 145 L207 170 L225 190 L216 215 L235 238 L226 258 L246 280 L235 300 L247 321 L233 342 L243 363 L226 385 L235 407 L214 427 L218 450 L198 468 L203 490 L184 509 L180 534 L161 552 L155 579 L135 601 L119 590 L128 568 L115 548 L127 528 L111 507 L124 485 L105 465 L117 443 L98 422 L111 400 L91 379 L103 357 L85 337 L99 316 L82 295 L99 274 L86 252 L105 232 L94 210 L115 190 L108 169 L128 148 L119 126 L140 105 L131 84 L151 64 L143 43 Z"/>
+      <g id="vnMapDots"></g>
+    </svg>
+    <div class="map-legend"><span><i class="legend-dot"></i>Chưa đến</span><span><i class="legend-dot done"></i>Đã đến</span></div>
+    <p class="guide-note">Bản đồ là sơ đồ minh họa vị trí tương đối, không phải bản đồ địa giới hành chính đo đạc.</p>
+   </div>
+   <div class="province-panel">
+    <div class="section-kicker">63 DESTINATIONS</div><h3 class="panel-title">Chọn miền và đánh dấu</h3>
+    <div class="region-tabs" id="regionTabs"><button class="active" data-region="Miền Bắc">Miền Bắc</button><button data-region="Miền Trung">Miền Trung</button><button data-region="Miền Nam">Miền Nam</button></div>
+    <div class="province-grid" id="provinceGrid"></div>
+    <p class="guide-note" id="visitHint">Tiến độ được lưu trên trình duyệt của thiết bị. Đăng nhập demo để xem tên tài khoản; muốn đồng bộ nhiều thiết bị cần kết nối cơ sở dữ liệu.</p>
+   </div>
+  </div>
+  <div class="travel-guide">
+   <div class="section-kicker">LOCAL TRAVEL GUIDE</div><h3 class="panel-title" id="guideTitle">Khám phá dịch vụ tại điểm đến</h3>
+   <p class="panel-desc" id="guideDesc">Chọn tỉnh/thành trong danh sách để tìm khách sạn, quán ăn đang được quan tâm và địa điểm tham quan.</p>
+   <div class="guide-actions">
+    <a id="hotelSearch" href="https://www.google.com/maps/search/hotels+Vietnam" target="_blank" rel="noopener">⌂ Khách sạn & resort</a>
+    <a id="foodSearch" href="https://www.google.com/maps/search/restaurants+Vietnam" target="_blank" rel="noopener">✦ Quán ăn & đặc sản</a>
+    <a id="placeSearch" href="https://www.google.com/maps/search/attractions+Vietnam" target="_blank" rel="noopener">⌖ Điểm tham quan</a>
+   </div>
+   <p class="guide-note">Các liên kết mở kết quả tìm kiếm bản đồ theo địa phương để xem đánh giá, ảnh, vị trí, giờ hoạt động và thông tin mới nhất. Hãy tự kiểm tra độ uy tín, vệ sinh, giá và tình trạng hoạt động trước khi đặt.</p>
+  </div>
+ </div>
+</section>
+
 <section class="section map-section" id="map">
  <div class="container">
   <div class="section-head"><div><div class="section-kicker">Explore nearby</div><h2>Bản đồ hành trình</h2><p class="section-intro">Xem khu vực điểm đến và mở chỉ đường đến từng địa điểm trong lịch trình.</p></div></div>
@@ -279,12 +367,26 @@ img{display:block;max-width:100%}
  </div>
 </section>
 
-<section class="section" id="admin">
+
+<section class="section" id="admin" style="display:none">
  <div class="container">
-  <div class="section-head"><div><div class="section-kicker">Workspace</div><h2>Khu vực quản trị</h2><p class="section-intro">Trang demo để thử thao tác quản lý nội dung trên thiết bị này.</p></div></div>
-  <div class="admin-box"><div class="field" style="max-width:360px"><label>TÀI KHOẢN ADMIN DEMO</label><input id="adminUser" value="admin"></div><div class="field" style="max-width:360px;margin-top:12px"><label>MẬT KHẨU</label><input id="adminPass" type="password" placeholder="Nhập mật khẩu demo"></div><button class="btn btn-small" style="margin-top:14px" onclick="adminLogin()">Đăng nhập quản trị</button><p id="adminMessage" class="section-intro" style="margin-top:10px"></p><div id="adminTools" style="display:none;margin-top:14px"><button class="btn btn-outline btn-small" onclick="clearLocalPosts()">Xóa bài viết demo trên thiết bị</button></div></div>
+  <div class="section-kicker">PRIVATE WORKSPACE</div>
+  <h2>Quản trị PHATS TRAVEL</h2>
+  <p class="section-intro">Khu vực quản trị mẫu. Chỉ hiện khi phiên đăng nhập có email quản trị đã cấu hình.</p>
+  <div class="admin-box">
+   <h3>Thông tin tài khoản trên thiết bị này</h3>
+   <div id="adminStats" class="section-intro"></div>
+   <div style="overflow:auto;margin-top:14px">
+    <table style="width:100%;border-collapse:collapse;font-size:13px">
+     <thead><tr><th style="text-align:left;padding:10px;border-bottom:1px solid #ddd">Tên</th><th style="text-align:left;padding:10px;border-bottom:1px solid #ddd">Email</th></tr></thead>
+     <tbody id="adminUsers"></tbody>
+    </table>
+   </div>
+   <p class="modal-note">Bản GitHub Pages này chỉ đọc tài khoản demo lưu trên chính trình duyệt hiện tại. Để xem khách hàng thật từ mọi thiết bị, cần Supabase Auth + cơ sở dữ liệu + Row Level Security; không lưu mật khẩu trong mã HTML.</p>
+  </div>
  </div>
 </section>
+
 </main>
 
 <footer class="footer"><div class="container"><div class="footer-main"><div><a class="brand" href="#">PHATS <span>TRAVEL</span></a><p>Plan less. Experience more.<br>Khởi đầu hành trình của bạn cùng PHATS TRAVEL.</p></div><div><div class="eyebrow">EXPLORE MORE</div><p><a href="#places">Điểm đến</a> · <a href="#planner">Lập lịch trình</a> · <a href="#journal">Chia sẻ</a></p></div></div><div class="footer-bottom"><span>© 2026 PHATS TRAVEL · Bản thử nghiệm</span><span>Thiết kế tối ưu cho iPhone và máy tính</span></div></div></footer>
@@ -328,10 +430,131 @@ function setAuthMode(mode){authMode=mode;$('loginTab').classList.toggle('active'
 function getUsers(){try{return JSON.parse(localStorage.getItem('phats_travel_users')||'[]')}catch(e){return [];}}
 function submitAuth(){const email=$('authEmail').value.trim().toLowerCase(),password=$('authPassword').value,name=$('authName').value.trim();if(!email||password.length<6){$('authMessage').textContent='Nhập email hợp lệ và mật khẩu ít nhất 6 ký tự.';return;}let users=getUsers(),user=users.find(u=>u.email===email);if(authMode==='register'){if(user){$('authMessage').textContent='Email này đã có tài khoản trên thiết bị.';return;}users.push({name:name||email.split('@')[0],email,password});localStorage.setItem('phats_travel_users',JSON.stringify(users));$('authMessage').textContent='Đăng ký thành công. Bây giờ bạn có thể đăng nhập.';setAuthMode('login');$('authEmail').value=email;return;}if(!user||user.password!==password){$('authMessage').textContent='Email hoặc mật khẩu không chính xác.';return;}const session={name:user.name,email:user.email};localStorage.setItem('phats_travel_session',JSON.stringify(session));updateAccountButton();$('authMessage').textContent='Đăng nhập thành công.';setTimeout(closeAuth,700);}
 function updateAccountButton(){try{const u=JSON.parse(localStorage.getItem('phats_travel_session')||'null');$('accountButton').textContent=u?'Xin chào, '+u.name:'Đăng nhập / Đăng ký';}catch(e){}}
-function adminLogin(){if($('adminUser').value==='admin'&&$('adminPass').value==='phats123'){$('adminMessage').textContent='Đăng nhập demo thành công.';$('adminTools').style.display='block';}else $('adminMessage').textContent='Thông tin đăng nhập demo không đúng.';}
 function clearLocalPosts(){if(confirm('Xóa toàn bộ bài viết demo lưu trên thiết bị này?')){localStorage.removeItem('phats_travel_posts');renderPosts();toast('Đã xóa bài viết demo.');}}
 $('authModal').addEventListener('click',e=>{if(e.target===$('authModal'))closeAuth();});
 generatePlan();renderPosts();updateAccountButton();setAuthMode('login');
 </script>
+
+<script>
+const PHATS_PROVINCES = {"Miền Bắc": ["Hà Nội", "Hải Phòng", "Quảng Ninh", "Bắc Ninh", "Bắc Giang", "Hải Dương", "Hưng Yên", "Thái Bình", "Nam Định", "Hà Nam", "Ninh Bình", "Vĩnh Phúc", "Phú Thọ", "Thái Nguyên", "Bắc Kạn", "Cao Bằng", "Lạng Sơn", "Tuyên Quang", "Hà Giang", "Lào Cai", "Yên Bái", "Sơn La", "Điện Biên", "Lai Châu", "Hòa Bình"], "Miền Trung": ["Thanh Hóa", "Nghệ An", "Hà Tĩnh", "Quảng Bình", "Quảng Trị", "Thừa Thiên Huế", "Đà Nẵng", "Quảng Nam", "Quảng Ngãi", "Bình Định", "Phú Yên", "Khánh Hòa", "Ninh Thuận", "Bình Thuận", "Kon Tum", "Gia Lai", "Đắk Lắk", "Đắk Nông", "Lâm Đồng"], "Miền Nam": ["Bình Phước", "Bình Dương", "Đồng Nai", "Tây Ninh", "Bà Rịa - Vũng Tàu", "TP. Hồ Chí Minh", "Long An", "Tiền Giang", "Bến Tre", "Trà Vinh", "Vĩnh Long", "Đồng Tháp", "An Giang", "Kiên Giang", "Cần Thơ", "Hậu Giang", "Sóc Trăng", "Bạc Liêu", "Cà Mau"]};
+const provinceNames = Object.values(PHATS_PROVINCES).flat();
+let activeRegion = 'Miền Bắc';
+let selectedGuideProvince = 'Bạc Liêu';
+
+function currentUserKey(){
+  try { const u=JSON.parse(localStorage.getItem('phats_travel_session')||'null'); return u&&u.email ? u.email.toLowerCase() : 'guest'; }
+  catch(e){ return 'guest'; }
+}
+function visitedStorageKey(){ return 'phats_travel_visited_'+currentUserKey(); }
+function getVisited(){ try{return JSON.parse(localStorage.getItem(visitedStorageKey())||'[]')}catch(e){return [];} }
+function saveVisited(list){localStorage.setItem(visitedStorageKey(),JSON.stringify([...new Set(list)]));}
+function renderProvinceList(){
+ const list=PHATS_PROVINCES[activeRegion]||[],visited=getVisited();
+ $('provinceGrid').innerHTML=list.map(name=>`<label class="province-item ${visited.includes(name)?'checked':''}"><input type="checkbox" ${visited.includes(name)?'checked':''} onchange="toggleVisited('${name.replace(/'/g,"\\'")}',this.checked)"><span>${name}<small>${visited.includes(name)?'ĐÃ GHÉ THĂM':'CHƯA ĐÁNH DẤU'}</small></span></label>`).join('');
+ document.querySelectorAll('#regionTabs button').forEach(b=>b.classList.toggle('active',b.dataset.region===activeRegion));
+}
+function renderMapDots(){
+ const visited=getVisited(),positions=[];
+ // Sơ đồ điểm tương đối theo trục Bắc - Nam, có độ lệch ngang để gợi hình dáng chữ S.
+ for(let i=0;i<63;i++){
+   const y=38+i*8.8, x=175+Math.sin(i*.43)*36+(i%3-1)*7;
+   positions.push({x:Math.max(92,Math.min(248,x)),y:Math.min(610,y)});
+ }
+ $('vnMapDots').innerHTML=positions.map((p,i)=>{const n=provinceNames[i];return `<circle class="map-dot ${visited.includes(n)?'visited':''}" cx="${p.x}" cy="${p.y}" r="5.5" tabindex="0" role="button" aria-label="${n}" onclick="selectGuideProvince('${n.replace(/'/g,"\\'")}')" onkeydown="if(event.key==='Enter')selectGuideProvince('${n.replace(/'/g,"\\'")}')"><title>${n}${visited.includes(n)?' · Đã đến':''}</title></circle>`}).join('');
+ $('visitedCount').textContent=visited.length+'/63';$('visitProgress').style.width=(visited.length/63*100)+'%';
+}
+function toggleVisited(name,checked){
+ let list=getVisited();list=checked?[...list,name]:list.filter(x=>x!==name);saveVisited(list);renderProvinceList();renderMapDots();selectGuideProvince(name);
+}
+function selectGuideProvince(name){
+ selectedGuideProvince=name;$('guideTitle').textContent='Khám phá '+name;
+ $('guideDesc').textContent='Tìm khách sạn, quán ăn và các điểm tham quan tại '+name+'. Kết quả sẽ mở trên Google Maps.';
+ const q=encodeURIComponent(name+' Việt Nam');
+ $('hotelSearch').href='https://www.google.com/maps/search/hotel+resort+đánh+giá+tốt+tại+'+q;
+ $('foodSearch').href='https://www.google.com/maps/search/quán+ăn+đặc+sản+được+đánh+giá+tốt+tại+'+q;
+ $('placeSearch').href='https://www.google.com/maps/search/địa+điểm+du+lịch+tham+quan+tại+'+q;
+}
+document.querySelectorAll('#regionTabs button').forEach(b=>b.addEventListener('click',()=>{activeRegion=b.dataset.region;renderProvinceList();}));
+function handleAccountAction(){
+ const session=localStorage.getItem('phats_travel_session');
+ if(session){const u=JSON.parse(session);toast('Đang đăng nhập: '+u.name);}
+ else openAuth();
+}
+function logoutUser(){
+ localStorage.removeItem('phats_travel_session');
+ updateAccountButton();
+ renderProvinceList();renderMapDots();
+ toast('Bạn đã đăng xuất.');
+}
+function updateAccountButton(){
+ let u=null;try{u=JSON.parse(localStorage.getItem('phats_travel_session')||'null')}catch(e){}
+ if(u){
+   $('accountButton').textContent='Tài khoản';
+   $('accountName').textContent=u.name;
+   $('accountName').style.display='inline';
+   $('logoutButton').style.display='inline-flex';
+ }else{
+   $('accountButton').textContent='Đăng nhập / Đăng ký';
+   $('accountName').style.display='none';
+   $('logoutButton').style.display='none';
+ }
+}
+const originalSubmitAuth=submitAuth;
+submitAuth=function(){
+ originalSubmitAuth();
+ setTimeout(()=>{updateAccountButton();renderProvinceList();renderMapDots();},850);
+};
+const originalCloseAuth=closeAuth;
+closeAuth=function(){originalCloseAuth();updateAccountButton();};
+renderProvinceList();renderMapDots();selectGuideProvince('Bạc Liêu');updateAccountButton();
+</script>
+
+
+<script>
+/*
+  SECURITY NOTE:
+  This static GitHub Pages prototype does NOT authenticate an administrator securely.
+  Admin visibility below is a convenience UI gate only. Production admin authorization
+  must be enforced by Supabase Auth + server-side RLS policies. Never put the admin
+  password or Supabase service-role key in this file.
+*/
+const PHATS_ADMIN_EMAIL = 'yennhiiiaaa@gmail.com';
+function isPhatsAdmin(){
+  try{
+    const u=JSON.parse(localStorage.getItem('phats_travel_session')||'null');
+    return !!(u && String(u.email||'').toLowerCase()===PHATS_ADMIN_EMAIL);
+  }catch(e){return false;}
+}
+function refreshAdminUI(){
+  const admin=isPhatsAdmin();
+  const section=document.getElementById('admin');
+  const nav=document.getElementById('adminNavLink');
+  const menu=document.getElementById('adminMenuLink');
+  if(section) section.style.display=admin?'block':'none';
+  if(nav) nav.style.display=admin?'inline-flex':'none';
+  if(menu) menu.style.display=admin?'block':'none';
+  if(admin) renderAdminUsers();
+}
+function renderAdminUsers(){
+  const body=document.getElementById('adminUsers');
+  const stats=document.getElementById('adminStats');
+  if(!body||!stats)return;
+  let users=[];
+  try{users=JSON.parse(localStorage.getItem('phats_travel_users')||'[]')}catch(e){}
+  stats.textContent='Số tài khoản demo trên trình duyệt này: '+users.length;
+  body.innerHTML=users.map(u=>'<tr><td style="padding:10px;border-bottom:1px solid #eee"></td><td style="padding:10px;border-bottom:1px solid #eee"></td></tr>').join('');
+  [...body.querySelectorAll('tr')].forEach((tr,i)=>{
+    tr.children[0].textContent=users[i].name||'';
+    tr.children[1].textContent=users[i].email||'';
+  });
+}
+const _v5OriginalUpdateAccountButton=updateAccountButton;
+updateAccountButton=function(){_v5OriginalUpdateAccountButton();refreshAdminUI();};
+const _v5OriginalLogoutUser=logoutUser;
+logoutUser=function(){_v5OriginalLogoutUser();refreshAdminUI();};
+document.addEventListener('DOMContentLoaded',refreshAdminUI);
+refreshAdminUI();
+</script>
+
 </body>
 </html>
